@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<!-- LEVEL 1 STARTER: Catch the Star
+
+     Double-click this file to open it in your browser and play.
+     Everything lives in this ONE file, in three parts:
+       CSS         = how the page LOOKS
+       HTML        = what is ON the page
+       JavaScript  = what the page DOES
+
+     Lines like this one are COMMENTS: notes for humans.
+     The computer ignores them. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catch the Bear</title>
+
+  <!-- ============================================================
+       PART 1: CSS = how the page LOOKS (colors, sizes, positions)
+       ============================================================ -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1e1b4b;   /* page color - try changing it! */
+      color: white;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+
+    #arena {
+      position: relative;          /* the star moves inside this box */
+      width: 100%;
+      max-width: 500px;
+      height: 350px;
+      margin: 20px auto;
+      background-color: #312e81;   /* box color */
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    #star {
+      display: none;               /* hidden until the game starts */
+      position: absolute;
+      width: 110px;                /* bear size - try 150px! */
+      height: 110px;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    #star img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;        /* clicks go to the button, not the picture */
+    }
+
+    #message {
+      min-height: 28px;
+      font-size: 20px;
+    }
+
+    #startBtn {
+      font-size: 20px;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 999px;
+      background-color: #facc15;   /* button color */
+      cursor: pointer;
+    }
+
+    #startBtn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ============================================================
+       PART 2: HTML = what is ON the page (title, text, buttons)
+       ============================================================ -->
+  <h1>🐻 Catch the Bear</h1>
+
+  <p>Score: <span id="score">0</span> &nbsp;|&nbsp; Time: <span id="time">15</span></p>
+
+  <div id="arena">
+    <!-- The bear picture (bear.png) must sit in the SAME folder as index.html -->
+    <button id="star"><img src="bear.png" alt="bear" draggable="false"></button>
+  </div>
+
+  <p id="message">Press Start, then tap the bear as fast as you can!</p>
+  <button id="startBtn">Start</button>
+
+  <!-- ============================================================
+       PART 3: JavaScript = what the page DOES (the game's brain)
+       ============================================================ -->
+  <script>
+    // ---------- 1. SETTINGS and VARIABLES ----------
+    // A variable is a labeled box that stores something.
+    const GAME_SECONDS = 15;     // <-- change this number for a longer or shorter game!
+
+    let score = 0;               // 'let' = this box can change later
+    let timeLeft = GAME_SECONDS;
+    let timer = null;            // will hold our countdown clock
+
+    // ---------- 2. FIND things on the page ----------
+    // getElementById grabs one piece of the page by its id, so we can control it.
+    const scoreText = document.getElementById("score");
+    const timeText  = document.getElementById("time");
+    const message   = document.getElementById("message");
+    const arena     = document.getElementById("arena");
+    const star      = document.getElementById("star");
+    const startBtn  = document.getElementById("startBtn");
+
+    timeText.textContent = GAME_SECONDS;   // show the starting time
+
+    // ---------- 3. FUNCTIONS ----------
+    // A function is a recipe with a name.
+    // We write it once, then run it whenever we want.
+
+    // Recipe: put the star in a random place inside the arena
+    function moveStar() {
+      const maxLeft = arena.clientWidth - star.offsetWidth;
+      const maxTop  = arena.clientHeight - star.offsetHeight;
+      star.style.left = Math.random() * maxLeft + "px";   // Math.random() gives a number from 0 to 1
+      star.style.top  = Math.random() * maxTop + "px";
+    }
+
+    // Recipe: start a new game
+    function startGame() {
+      score = 0;
+      timeLeft = GAME_SECONDS;
+      scoreText.textContent = score;
+      timeText.textContent = timeLeft;
+      message.textContent = "Go go go!";
+
+      star.style.display = "block";   // show the star
+      moveStar();
+      startBtn.disabled = true;       // can't press Start during a game
+
+      // setInterval = "run this code again and again, every 1000 milliseconds (1 second)"
+      timer = setInterval(function () {
+        timeLeft = timeLeft - 1;
+        timeText.textContent = timeLeft;
+
+        if (timeLeft === 0) {         // === means "is exactly equal to"
+          endGame();
+        }
+      }, 1000);
+    }
+
+    // Recipe: finish the game
+    function endGame() {
+      clearInterval(timer);           // stop the clock
+      star.style.display = "none";    // hide the star
+      startBtn.disabled = false;
+      startBtn.textContent = "Play again";
+      message.textContent = "Time is up! Your score: " + score;
+    }
+
+    // ---------- 4. EVENTS ----------
+    // An event is something the player does (click, tap, type...).
+    // We say: "when this happens, run that."
+
+    // When the star is clicked: +1 point, and the star jumps somewhere new
+    star.addEventListener("click", function () {
+      score = score + 1;
+      scoreText.textContent = score;
+      moveStar();
+    });
+
+    // When the Start button is clicked: run the startGame recipe
+    startBtn.addEventListener("click", startGame);
+  </script>
+</body>
+</html>
