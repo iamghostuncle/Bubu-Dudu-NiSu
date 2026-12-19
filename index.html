@@ -59,6 +59,28 @@
       pointer-events: none;        /* clicks go to the button, not the picture */
     }
 
+    #finalNote {
+      display: none;               /* hidden until the game is finished */
+      max-width: 460px;
+      margin: 10px auto 18px;
+      padding: 16px 20px;
+      background-color: #4c1d95;
+      border: 2px solid #f9a8d4;
+      border-radius: 16px;
+    }
+
+    #finalNote .big {
+      font-size: 24px;
+      font-weight: bold;
+      margin: 0 0 8px;
+    }
+
+    #finalNote .small {
+      font-size: 18px;
+      line-height: 1.4;
+      margin: 0;
+    }
+
     #message {
       min-height: 28px;
       font-size: 20px;
@@ -84,9 +106,7 @@
   <!-- ============================================================
        PART 2: HTML = what is ON the page (title, text, buttons)
        ============================================================ -->
-  <h1>🐻 Catch the Dudu Bear</h1>
-     A little game for my favourite girl in the whole universe. ❤️
-     I LOVE YOU SOO MUCH MY BUBU ❤️🌙🫂
+  <h1>🐻 Catch the Bear</h1>
 
   <p>Score: <span id="score">0</span> &nbsp;|&nbsp; Time: <span id="time">15</span></p>
 
@@ -95,7 +115,13 @@
     <button id="star"><img src="bear.png" alt="bear" draggable="false"></button>
   </div>
 
-  <p id="message">Press Start, then tap the Dudu bear as fast as you can!</p>
+  <p id="message">Press Start, then tap the bear as fast as you can!</p>
+
+  <!-- This box is shown only when the game is finished. Change the words here! -->
+  <div id="finalNote">
+    <p class="big">OMG! My Bubu is a champion! 🏆</p>
+    <p class="small">You caught all the bears, but you already caught my heart long ago. ❤️</p>
+  </div>
   <button id="startBtn">Start</button>
 
   <!-- ============================================================
@@ -118,6 +144,7 @@
     const arena     = document.getElementById("arena");
     const star      = document.getElementById("star");
     const startBtn  = document.getElementById("startBtn");
+    const finalNote = document.getElementById("finalNote");
 
     timeText.textContent = GAME_SECONDS;   // show the starting time
 
@@ -140,6 +167,7 @@
       scoreText.textContent = score;
       timeText.textContent = timeLeft;
       message.textContent = "Go go go!";
+      finalNote.style.display = "none";   // hide the champion note while playing
 
       star.style.display = "block";   // show the star
       moveStar();
@@ -163,8 +191,9 @@
       startBtn.disabled = false;
       startBtn.textContent = "Play again";
       message.textContent = "Time is up! Your score: " + score;
+      finalNote.style.display = "block";  // show the champion note
     }
-       
+
     // ---------- 4. EVENTS ----------
     // An event is something the player does (click, tap, type...).
     // We say: "when this happens, run that."
